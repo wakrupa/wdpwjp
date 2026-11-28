@@ -1,0 +1,35 @@
+from turtle import *
+
+
+
+plik = open("obraz.txt")
+wszystkie_wiersze = []
+for linia in plik:
+    kolory = linia.split() # .split() tnie linię po spacjach.
+    kolory_krotki = []
+    for i in range(len(kolory)):
+        kolory_krotki.append(eval(kolory[i])) # eval zmienia tekst na krotkę.
+    wszystkie_wiersze.append(kolory_krotki)
+
+
+
+colormode(255)
+hideturtle()
+tracer(0, 1)
+penup()
+bok = 10
+
+for wiersz in range(len(wszystkie_wiersze)):
+    for kolumna in range(len(wszystkie_wiersze[wiersz])):
+        x = kolumna * bok
+        y = -wiersz * bok
+        goto(x, y)
+        fillcolor(wszystkie_wiersze[wiersz][kolumna]) # Najpierw wybiera wiersz z dużej listy, potem z niego piksel o numerze kolumna.
+        begin_fill()
+        for _ in range(4):
+            forward(bok)
+            left(90)
+        end_fill()
+
+update() # Pokazuje na ekranie wszystko, co narysowano (bo wyłączyliśmy animację).
+done() # Trzyma okno otwarte, dopóki nie zostanie zamknięte.
