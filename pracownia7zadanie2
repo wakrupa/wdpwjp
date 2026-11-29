@@ -1,0 +1,40 @@
+from turtle import *
+import random
+import time
+
+bok = 10
+
+plik = open("obraz.txt")
+piksele = []
+numer_wiersza = 0
+for linia in plik:
+    kolory = linia.split() # .split() tnie linię po spacjach.
+    for i in range(len(kolory)):
+        x = i * bok
+        y = -numer_wiersza * bok
+        piksele.append((x, y, eval(kolory[i]))) # eval zmienia tekst na krotkę.
+    numer_wiersza += 1
+random.shuffle(piksele)
+plik.close()
+
+colormode(255)
+hideturtle()
+tracer(0, 0)
+penup()
+
+licznik = 0
+for x, y, kolor in piksele:
+    goto(x, y)
+    fillcolor(kolor)
+    begin_fill()
+    for _ in range(4):
+        forward(bok)
+        left(90)
+    end_fill()
+    licznik += 1
+    if licznik % 5 == 0:
+        update()
+        time.sleep(0.08)
+
+update()
+done()
