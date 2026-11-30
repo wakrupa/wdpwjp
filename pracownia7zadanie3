@@ -1,0 +1,32 @@
+zawartosc = open("lalka-tom-pierwszy.txt", encoding="utf-8")
+tekst = zawartosc.read()
+
+czysty_tekst = [] # Lista zamiast napisu, bo dopisywanie do listy jest szybkie, a napis przy każdym += kopiuje się cały od nowa (przy książce trwałoby to bardzo długo).
+for znak in tekst:
+    if znak.isalpha(): # znak.isalpha() sprawdza, czy znak jest literą.
+        czysty_tekst.append(znak)
+    else:
+        czysty_tekst.append(" ")
+czysty_tekst = "".join(czysty_tekst)
+slowa = czysty_tekst.split()
+
+polskie = "ąćęłńóśźżĄĆĘŁŃÓŚŹŻ"
+
+fragment = ""
+aktualna_dlugosc = 0
+najdluzsza_dlugosc = 0
+for slowo in slowa:
+    ma_polskie = False
+    for litera in polskie:
+        if litera in slowo:
+            ma_polskie = True
+    if ma_polskie:
+        fragment = ""
+        aktualna_dlugosc = 0
+    else:
+        fragment += slowo + " "
+        aktualna_dlugosc += len(slowo)
+    if aktualna_dlugosc > najdluzsza_dlugosc:
+        najdluzsza_dlugosc = aktualna_dlugosc
+        print(fragment)
+        time.sleep(0.1)
