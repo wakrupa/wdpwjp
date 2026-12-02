@@ -1,0 +1,119 @@
+# PRACOWNIA 6 ZADANIE 1
+
+import random
+from turtle import *
+
+KOLORY = ["red", "green", "blue", "yellow", "orange", "pink", "purple"]
+BOK_POLA = 10
+BOK_MOZAIKI = 30
+PROBY = 2000
+
+cyfry = {
+    0: [".###.",
+        "#...#",
+        "#...#",
+        "#...#",
+        ".###."],
+    1: ["..#..",
+        ".##..",
+        "..#..",
+        "..#..",
+        ".###."],
+    2: [".###.",
+        "#...#",
+        "...#.",
+        "..#..",
+        "#####"],
+    3: ["####.",
+        "....#",
+        ".###.",
+        "....#",
+        "####."],
+    4: ["...#.",
+        "..##.",
+        ".#.#.",
+        "#####",
+        "...#."],
+    5: ["#####",
+        "#....",
+        "####.",
+        "....#",
+        "####."],
+    6: [".###.",
+        "#....",
+        "####.",
+        "#...#",
+        ".###."],
+    7: ["#####",
+        "....#",
+        "...#.",
+        "..#..",
+        ".#..."],
+    8: [".###.",
+        "#...#",
+        ".###.",
+        "#...#",
+        ".###."],
+    9: [".###.",
+        "#...#",
+        ".####",
+        "....#",
+        ".###."],
+}
+
+def pola(cyfra, x, y):
+    wynik = set()
+    for i in range(5):
+        for j in range(5):
+            if cyfry[cyfra][i][j] == "#":
+                wynik.add((j + x, i + y))
+    return wynik
+
+def kolory_obok(pola_cyfry, mozaika):
+    wynik = set()
+    for a, b in pola_cyfry:
+        for sasiad in ((a - 1, b), (a + 1, b), (a, b - 1), (a, b + 1)):
+            if sasiad in mozaika:
+                wynik.add(mozaika[sasiad])
+    return wynik
+
+def stworz_mozaike():
+    mozaika = {}
+    for i in range(PROBY):
+        cyfra = random.randint(0, 9)
+        x = random.randint(0, BOK_MOZAIKI - 5)
+        y = random.randint(0, BOK_MOZAIKI - 5)
+        pola_cyfry = pola(cyfra, x, y)
+        if not pola_cyfry.isdisjoint(mozaika): # isdisjoint: True, gdy zbiory nie mają wspólnego elementu
+            continue
+        zakazane = kolory_obok(pola_cyfry, mozaika)
+        dozwolone = []
+        for kolor in KOLORY:
+            if kolor not in zakazane:
+                dozwolone.append(kolor)
+        if not dozwolone:
+            continue
+        kolor = random.choice(dozwolone)
+        for pole in pola_cyfry:
+            mozaika[pole] = kolor
+    return mozaika
+
+def rysuj(mozaika):
+    tracer(0)
+    hideturtle()
+    for (a, b), kolor in mozaika.items():
+        x = -BOK_MOZAIKI * BOK_POLA / 2 + a * BOK_POLA
+        y = BOK_MOZAIKI * BOK_POLA / 2 - b * BOK_POLA - BOK_POLA
+        penup()
+        goto(x, y)
+        pendown()
+        color("black", kolor)
+        begin_fill()
+        for i in range(4):
+            forward(BOK_POLA)
+            left(90)
+        end_fill()
+    update()
+    done()
+
+rysuj(stworz_mozaike())
