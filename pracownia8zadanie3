@@ -35,7 +35,7 @@ def sklejenie(kandydaci):
         for j in range(i + 1, len(kandydaci)):
             slowo1 = kandydaci[i]
             slowo2 = kandydaci[j]
-            if slownik(slowo1 + slowo2) == slownik(imie_nazwisko):
+            if slownik(slowo1 + slowo2) == slownik_imie_nazwisko:
                 print(str(slowo1), str(slowo2))
 
 sklejenie(kandydaci)
