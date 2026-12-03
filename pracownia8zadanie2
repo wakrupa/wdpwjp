@@ -1,0 +1,26 @@
+def slownik(slowo):
+    wynik = {}
+    for znak in slowo:
+        if znak not in wynik:
+            wynik[znak] = 1
+        else:
+            wynik[znak] += 1
+    return wynik
+
+def ukladalne(slowo1, slowo2):
+    slownik_s1 = slownik(slowo1)
+    slownik_s2 = slownik(slowo2)
+    for litera in slownik_s1:
+        if litera not in slownik_s2 or slownik_s1[litera] > slownik_s2[litera]:
+            return False
+    return True
+
+def odpowiedz(slowo1, slowo2):
+    if ukladalne(slowo1,slowo2):
+        print(f'Słowo "{slowo1}" jest układalne ze słowa "{slowo2}".')
+    else:
+        print(f'Słowo "{slowo1}" nie jest układalne ze słowa "{slowo2}".')
+
+odpowiedz("kot", "lokomotywa")
+odpowiedz("kaucja", "ewakuacja")
+odpowiedz("miecz", "ciecz")
