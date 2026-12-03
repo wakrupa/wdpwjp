@@ -1,0 +1,41 @@
+imie_nazwisko = input("Podaj imię i nazwisko: ").lower().replace(" ", "")
+
+with open("popularne_slowa2023.txt", encoding="utf-8") as plik:
+    slowa = plik.read().split()
+
+def slownik(slowo):
+    wynik = {}
+    for znak in slowo:
+        if znak not in wynik:
+            wynik[znak] = 1
+        else:
+            wynik[znak] += 1
+    return wynik
+
+def ukladalne(slowo1, slowo2):
+    slownik_s1 = slownik(slowo1)
+    slownik_s2 = slownik(slowo2)
+    for litera in slownik_s1:
+        if litera not in slownik_s2 or slownik_s1[litera] > slownik_s2[litera]:
+            return False
+    return True
+
+def pasujace(slowa, imie_nazwisko):
+    wynik = []
+    for slowo in slowa:
+        if ukladalne(slowo, imie_nazwisko):
+            wynik.append(slowo)
+    return wynik
+
+slownik_imie_nazwisko = slownik(imie_nazwisko)
+kandydaci = pasujace(slowa, imie_nazwisko)
+
+def sklejenie(kandydaci):
+    for i in range(len(kandydaci)):
+        for j in range(i + 1, len(kandydaci)):
+            slowo1 = kandydaci[i]
+            slowo2 = kandydaci[j]
+            if slownik(slowo1 + slowo2) == slownik(imie_nazwisko):
+                print(str(slowo1), str(slowo2))
+
+sklejenie(kandydaci)
