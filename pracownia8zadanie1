@@ -1,0 +1,56 @@
+with open("brown.txt", encoding="utf-8") as plik:
+    slowa_korpusu = plik.read().lower().split()
+
+def policz_slowa(slowa):
+    licznik = {}
+    for slowo in slowa:
+        if slowo not in licznik:
+            licznik[slowo] = 1
+        else:
+            licznik[slowo] += 1
+    return licznik
+
+popularnosc = policz_slowa(slowa_korpusu)
+
+def wybierz_tlumaczenie(tlumaczenia):
+    najczestsze_slowa = []
+    rekord = 0
+    for slowo in tlumaczenia:
+        liczba = popularnosc.get(slowo, 0) # slownik.get(klucz, zapas): wartość dla klucza, a jeśli klucza nie ma w słowniku, to zapas
+        if liczba > rekord:
+            najczestsze_slowa = []
+            najczestsze_slowa.append(slowo)
+            rekord = liczba
+        elif liczba == rekord:
+            najczestsze_slowa.append(slowo)
+    return random.choice(najczestsze_slowa)
+
+# funkcja z polecenia ze zmienionym "zdanie_ang.append(random.choice(pol_ang[slowo_pol]))" na "zdanie_ang.append(wybierz_tlumaczenie(pol_ang[slowo_pol]))"
+
+import random
+from collections import defaultdict as dd
+
+pol_ang = dd(lambda: [])
+
+with open("pol_ang.txt", encoding="utf-8") as plik:
+    for linia in plik:
+        linia = linia.strip()
+        czesci = linia.split("=")
+        if len(czesci) != 2:
+            continue
+        slowo_pol, slowo_ang = czesci
+        pol_ang[slowo_pol].append(slowo_ang)
+
+def tlumacz(zdanie_pol):
+    zdanie_ang = []
+    for slowo_pol in zdanie_pol:
+        if slowo_pol in pol_ang:
+            zdanie_ang.append(wybierz_tlumaczenie(pol_ang[slowo_pol]))
+        else:
+            zdanie_ang.append("[?]")
+    return " ".join(zdanie_ang)
+
+zdanie = "chłopiec z dziewczyna pójść do kino".split()
+
+for i in range(15):
+    print(tlumacz(zdanie))
